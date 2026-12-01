@@ -1610,6 +1610,59 @@ export var tournamentSpec = [
         </div>
       </div>
     </section>`]
+  }, {
+    id: "RqGyl1b4",
+    html: `<h2>Mistrovství světa v šachu</h2>
+      <p>O titul v Ženevě hrají Gukesh Dommaraju a Javokhir Sindarov. A v šesté partii se děly věci! Gukesh do tahu <b>12.Dg3</b> spotřeboval 51 minut, Sindarov jen tři. Když pak engine ukázal možnost oběti kvality, naše milá Juditka Polgárová v přenosu napůl žertem prohodila, že Gukesh spadne ze židle, jestli Sindarov zahraje <b>…Vxf3</b>. <a href="https://www.chess.com/news/view/2026-fide-world-chess-championship-game-6">Reportáž na Chess.com</a></p>
+      <p>Sindarov už v zápase vedl o bod. Po třinácti minutách přemýšlení přesto zahrál <b>13…Vxf3!</b>, sebral jezdce a nabídl věž. Černými vyhrál v 25. tahu a zvýšil náskok na <b>4:2</b>. <a href="https://lichess.org/broadcast/fide-world-chess-championship-2026/game-6/b0ACq4LF/q6Dz7E8d">Partie na Lichess</a></p>
+      <div class="board" id="gukesh-sindarov-game-6"></div>`,
+    init: function () {
+      const board = document.getElementById("gukesh-sindarov-game-6");
+      PGNV.pgnView(board.id, {
+        pgn: `[Event "FIDE World Chess Championship Match"]
+[Site "Geneva, Switzerland"]
+[Date "2026.11.30"]
+[Round "6.1"]
+[White "Gukesh D"]
+[Black "Sindarov, Javokhir"]
+[Result "0-1"]
+[WhiteElo "2710"]
+[WhiteTitle "GM"]
+[WhiteFideId "46616543"]
+[BlackElo "2782"]
+[BlackTitle "GM"]
+[BlackFideId "14205483"]
+[TimeControl "120'/40m + 30'/end, 30/move from move 41"]
+[Variant "Standard"]
+[ECO "B27"]
+[Opening "Sicilian Defense: Hyperaccelerated Dragon"]
+[UTCDate "2026.11.30"]
+[UTCTime "14:00:00"]
+[Orientation "white"]
+[BroadcastName "FIDE World Chess Championship 2026"]
+[BroadcastURL "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-6/b0ACq4LF"]
+[GameURL "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-6/b0ACq4LF/q6Dz7E8d"]
+
+1. e4 c5 2. Nf3 g6 3. d4 cxd4 4. Qxd4 Nf6 5. e5 Nc6 6. Qa4 Nd5
+7. Bd2 Bg7 8. Nc3 Nb6 9. Qf4 O-O 10. O-O-O f6 11. exf6 Rxf6 12. Qg3 d5
+13. Be3 Rxf3 14. Qxf3 d4 15. Ne4 Be6 16. Bf4 Bd5?! { Inaccuracy. Rc8 was best. }
+(16... Rc8 17. Ng5 Bd5 18. Qh3 h6 19. Ne6 Nb4 20. Nxd8 Rxc2+ 21. Kb1 d3 22. Bc1)
+17. a3 Qd7 18. Nc5 Qc8 19. Ne4 Na5 20. Bd3 Qc6 21. Qe2? { Mistake. Rhe1 was best. }
+(21. Rhe1 Na4 22. Qh3 e5 23. Ng5 h5 24. Bxe5 Bxe5 25. Rxe5 Nb3+ 26. Kb1 Qc3)
+21... Nac4?! { Inaccuracy. Rc8 was best. }
+(21... Rc8 22. h4 Nbc4 23. Qe1 h6 24. Rh3 e5 25. Bh2 b5 26. Kb1 Nxb2 27. Kxb2)
+22. Rde1 Rc8 23. Qg4?? { Blunder. h4 was best. }
+(23. h4 e5 24. Bg5 h6 25. Bd2 a5 26. Rh3 Na4 27. Bxc4 Bxc4 28. Qf3 Kh8)
+23... Na4 24. Re2 Naxb2 25. Bxc4?! { Inaccuracy. Rd1 was best. }
+(25. Rd1 Rf8 26. Ng5 Nxd3+ 27. Rxd3 e5 28. Bd2 Rc8 29. Bb4 h5 30. Qh4 a5)
+25... Qxc4 0-1`,
+        showCoords: false, headers: true,
+        theme: "brown", pieceStyle: "staunty",
+        boardSize: board.clientWidth - 10,
+        movesHeight: 75, resizable: false,
+        startPlay: "26"
+      });
+    }
   }
 
 ];
