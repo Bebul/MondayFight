@@ -1612,6 +1612,24 @@ export var tournamentSpec = [
     </section>`]
   }, {
     id: "RqGyl1b4",
+    playOFF: `
+      <section class="article">
+        <h2>Ani brutální houser dnes Jouzoleána nezastavil!</h2>
+        <img src="img/mf-og-jouzolean.jpg" width="640" alt="Jouzoleán">
+        <p><span aria-hidden="true" style="color:#c00">✚</span> Jouzoleána už třetí měsíc trápí záda. Jeho výkon šel prudce dolů, ale je to srdcař a hraje i zcela zdrogovanej. Občas přitom spadne z postele. Jakkoli nás, slabší hráče, vítězství nad slovutným Jouzoleánem těší, přejeme mu brzké, kompletní a trvalé uzdravení. Moc, moc, moc!!! <span aria-hidden="true">🚑</span></p>
+        <p><b>Jouzoleán:</b> Další pondělí a jsem na tom pořád stejně, možná hůř 😪<br>
+          Týdenní driják dexamethazonu nezabral!<br>
+          Takže dnes mě čeká nejspíš obstřik<br>
+          Fňůů</p>
+        <p><b>Bebul:</b> Ty vole, to je teda k posrání<br>
+          Tupá bolest nebo to furt i střílí?</p>
+        <p><b>Jouzoleán:</b> Tupá bolest, sem tam střela<br>
+          Nemuzu ani pořádně spát. Chodit. Ležet. Nic<br>
+          Tady na té neurologii jsem na tom nejlépe z čekárny.. 🙀<br>
+          Lidi jsou tady v úplné pasti. Se valeji v bolestech na sedačce, někteří i na zemi</p>
+        <p>Jouzoleán dneska po urputném boji zcela zaslouženě vyhrál. Mozkomor se ovšem nechal slyšet, že i on Bukowskice porazil.</p>
+        <img src="img/kasparov.gif" alt="Kasparov kroutí hlavou">
+      </section>`,
     html: `<h2>Mistrovství světa v šachu</h2>
       <p>O titul v Ženevě hrají Gukesh Dommaraju a Javokhir Sindarov. A v šesté partii se děly věci! Gukesh do tahu <b>12.Dg3</b> spotřeboval 51 minut, Sindarov jen tři. Když pak engine ukázal možnost oběti kvality, naše milá Juditka Polgárová v přenosu napůl žertem prohodila, že Gukesh spadne ze židle, jestli Sindarov zahraje <b>…Vxf3</b>. <a href="https://www.chess.com/news/view/2026-fide-world-chess-championship-game-6">Reportáž na Chess.com</a></p>
       <p>Sindarov už v zápase vedl o bod. Po třinácti minutách přemýšlení přesto zahrál <b>13…Vxf3!</b>, sebral jezdce a nabídl věž. Černými vyhrál v 25. tahu a zvýšil náskok na <b>4:2</b>. <a href="https://lichess.org/broadcast/fide-world-chess-championship-2026/game-6/b0ACq4LF/q6Dz7E8d">Partie na Lichess</a></p>
