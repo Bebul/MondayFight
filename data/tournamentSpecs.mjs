@@ -1615,7 +1615,9 @@ export var tournamentSpec = [
     html: `<h2>Mistrovství světa v šachu</h2>
       <p>O titul v Ženevě hrají Gukesh Dommaraju a Javokhir Sindarov. A v šesté partii se děly věci! Gukesh do tahu <b>12.Dg3</b> spotřeboval 51 minut, Sindarov jen tři. Když pak engine ukázal možnost oběti kvality, naše milá Juditka Polgárová v přenosu napůl žertem prohodila, že Gukesh spadne ze židle, jestli Sindarov zahraje <b>…Vxf3</b>. <a href="https://www.chess.com/news/view/2026-fide-world-chess-championship-game-6">Reportáž na Chess.com</a></p>
       <p>Sindarov už v zápase vedl o bod. Po třinácti minutách přemýšlení přesto zahrál <b>13…Vxf3!</b>, sebral jezdce a nabídl věž. Černými vyhrál v 25. tahu a zvýšil náskok na <b>4:2</b>. <a href="https://lichess.org/broadcast/fide-world-chess-championship-2026/game-6/b0ACq4LF/q6Dz7E8d">Partie na Lichess</a></p>
-      <div class="board" id="gukesh-sindarov-game-6"></div>`,
+      <div class="board" id="gukesh-sindarov-game-6"></div>
+      <p><img src="img/players/jouzolean.png" class="img100 right" alt="Jouzolean"><b>Jouzolean:</b> Tak přeci se štěstí usmálo na otrhánka. Po Bukowskicovi jsem šel poslední hru jako německej ovčák. S obětí střelce. Uštván! 🙀Sen.</p>
+      <board json='{"id":"Ni4GQPds", "startPlay":33}'/>`,
     init: function () {
       const board = document.getElementById("gukesh-sindarov-game-6");
       PGNV.pgnView(board.id, {
