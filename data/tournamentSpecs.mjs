@@ -1683,6 +1683,14 @@ export var tournamentSpec = [
         startPlay: "26"
       });
     }
+  }, {
+    id: "3qS6jPmx",
+    html: `<p><b>Bébul:</b> Polgůůůůůůů! Gráááááts!</p>
+      <p><b>Bébul:</b> Tý jo, a Tekele zblajznul velikýho tomzra!</p>
+      <p><b>Jouzoleán:</b> A jouzoelan klepl dj střelce. To je přece největší senzace 😱</p>
+      <board json='{"id":"RLE6QUk9", "startPlay":88, "orientation":"black"}' style="display: flow-root"/>
+      <p><b>Tomzr:</b> V hospodě se to hrát nedá..</p>
+      <p><b>Bébul:</b> A 3x Nechť řády královských gambiterů houstnou! ❤️ I veliký Bukowskic se musel před Královským Gambitem sklonit!</p>`
   }
 
 ];
