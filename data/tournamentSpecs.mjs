@@ -1691,6 +1691,14 @@ export var tournamentSpec = [
       <board json='{"id":"RLE6QUk9", "startPlay":88, "orientation":"black"}' style="display: flow-root"/>
       <p><b>Tomzr:</b> V hospodě se to hrát nedá..</p>
       <p><b>Bébul:</b> A 3x Nechť řády královských gambiterů houstnou! ❤️ I veliký Bukowskic se musel před Královským Gambitem sklonit!</p>`
+  }, {
+    id: "Q3ZxlfJd",
+    html: `<h2>Jouzoleánova příprava na jedničku</h2>
+      <p>„Jak má ty zahájení nacvičený, to je strašný,“ hlásil tomzr po své čtvrté partii. V italské hře vplul rovnou do Jouzoleánových vod. Přišlo <b>5.d4</b> a Jouzoleán si <a href="https://lichess.org/LqSYrpdh">došel pro výhru</a>. „To byl Deutz gambit. Posílal jsem vám ho,“ připomněl v chatu.</p>
+      <p>V páté partii se ukázalo, že Bébul dával pozor. V Breyerově variantě Caro–Kannu nastražil léčku, kterou ho naučil právě Jouzoleán. Po <b>5…Nf6??</b> přišlo <b>6.Nxf7!</b> s vidličkou na dámu a věž. V téhle pasti se obvykle chytá dáma. Tomzrova stihla uhnout, zato věž na h8 padla.</p>
+      <board json='{"id":"6d9wSpDY", "startPlay":10, "orientation":"white"}' style="display: flow-root"/>
+      <p>Tomzr toho měl dost. „Budu hrát b4 a budete mít po ptákách!“ Polská hra mu sice přinesla jednu výhru nad Jouzoleánem, ale <a href="https://lichess.org/SP57ntZ3">Bébulovi podlehl</a> a <a href="https://lichess.org/YMgP2vDi">v poslední partii večera i Jouzoleánovi</a>. Tomu dneska příprava vyšla perfektně. Soupeři padali jako mouchy a Jouzoleán po zásluze vyhrál celý turnaj.</p>
+      <p>Velký večer měl i Tekele. <a href="https://lichess.org/gB9SHf2a">Tomzra zmatoval</a> a <a href="https://lichess.org/FizM3jsz">Bébul mu vyklouzl z lopaty</a> až na poslední chvíli, když Tekelemu došel čas. „Houpačka děs běs,“ glosoval to Bébul.</p>`
   }
 
 ];
