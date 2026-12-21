@@ -1699,6 +1699,18 @@ export var tournamentSpec = [
       <board json='{"id":"6d9wSpDY", "startPlay":10, "orientation":"white"}' style="display: flow-root"/>
       <p>Tomzr toho měl dost. „Budu hrát b4 a budete mít po ptákách!“ Polská hra mu sice přinesla jednu výhru nad Jouzoleánem, ale <a href="https://lichess.org/SP57ntZ3">Bébulovi podlehl</a> a <a href="https://lichess.org/YMgP2vDi">v poslední partii večera i Jouzoleánovi</a>. Tomu dneska příprava vyšla perfektně. Soupeři padali jako mouchy a Jouzoleán po zásluze vyhrál celý turnaj.</p>
       <p>Velký večer měl i Tekele. <a href="https://lichess.org/gB9SHf2a">Tomzra zmatoval</a> a <a href="https://lichess.org/FizM3jsz">Bébul mu vyklouzl z lopaty</a> až na poslední chvíli, když Tekelemu došel čas. „Houpačka děs běs,“ glosoval to Bébul.</p>`
+  }, {
+    id: "DMlASfHy",
+    html: `<h2 style="margin-bottom: 4px">Bukowskic po urputném boji vítězí!</h2>
+      <h3 style="margin-top: 0">Ale Bébul hrál jak lev!</h3>
+      <img src="img/mf-og-buki-bebul-tv.jpg" alt="Bébul a Bukowskic v televizi s reportérem">
+      <p>Buki vyhrál pět partií v řadě a jen za tuhle šňůru bral 17 bodů. Bébul jich za celý večer nasbíral 15. A jak to dopadlo, když si ti dva sedli proti sobě? <b>2:1 pro Bébula!</b></p>
+      <p>V <a href="https://lichess.org/3OvOYUvz#43">královském gambitu</a> vtrhla Bébulova věž na e7. Buki za ni dal dámu a po <b>24.hxg6</b> se vzdal. <a href="https://lichess.org/0ReLFLbP">Odvetu</a> si po 58 tazích vybojoval Buki. Bébulova jediná prohra za celý večer!</p>
+      <p>Do třetice vytáhl Bébul černými <a href="https://lichess.org/Xxrrh5Yc/black#60">sloní gambit</a>. Po <b>30…Jf2+</b> se ve vidličce ocitli král a věž. Král utekl, věž na d1 to odnesla. V závěru dal Bébul <a href="https://lichess.org/Xxrrh5Yc/black#104">vlastní věž za jezdce</a>. Kdo teď zastaví pěšce na c2? Buki už na odpověď nečekal.</p>
+      <p>A co zbylo na šachovnici po <a href="https://lichess.org/IvgSjibi#140">70 tazích s polgu</a>? Dva holí králové! 😀</p>
+      <p>Z devíti partií <b>šest výher, dvě remízy a jediná prohra</b>. Výhra nad Jouzoleánem přišla až po limitu, takže se do pořadí počítalo jen osm partií. Bébul bral stříbro, ale výkonem <b>2083</b> nechal za sebou celé startovní pole!</p>
+      <tooltip json='{"id":"bebul", "size":0.68}' align='center' style='margin:38px 0 5px 0'/>
+      <p><b>Nechť řady královských gambiterů houstnou.</b></p>`
   }
 
 ];
