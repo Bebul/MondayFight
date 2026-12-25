@@ -1711,6 +1711,24 @@ export var tournamentSpec = [
       <p>Z devíti partií <b>šest výher, dvě remízy a jediná prohra</b>. Výhra nad Jouzoleánem přišla až po limitu, takže se do pořadí počítalo jen osm partií. Bébul bral stříbro, ale výkonem <b>2083</b> nechal za sebou celé startovní pole!</p>
       <tooltip json='{"id":"bebul", "size":0.68}' align='center' style='margin:38px 0 5px 0'/>
       <p><b>Nechť řady královských gambiterů houstnou.</b></p>`
+  }, {
+    id: "aMcGZoMS",
+    html: `<h2>Vánoční ďas</h2>
+      <p><img src="img/players/jouzolean.png" class="img100 right" alt="Jouzoleán">Na Boží hod nadělil Jouzoleán každému minutu. Přídavek? Ani vteřinu! A sám si za půl hodiny střihl <b>14 partií</b>, nejvíc ze všech.</p>
+      <p>Na vánoční <b>bullet 1+0</b> se nás sešlo jedenáct. Tolik nás na Monday Fights nebylo od března! Po dvou měsících dorazil Kamikazeee a po bezmála dvou letech i travinho. Vítejte zpátky, pánové!</p>
+      <p>Do Monday Fight Ligy se Vánoční ďas nezapočítává.</p>
+      <h3>Co dáš za dva pěšce?</h3>
+      <p><img src="img/players/dj-strelec.png" class="img100 left" alt="DJ-Strelec"><b>DJ-Pesec</b> vyhrál všech devět partií. A Bukowskic bílými šest ze sedmi. Kdo že mu tu sedmou pokazil? No přece ti dva pěšci!</p>
+      <p>Po <a href="https://lichess.org/qiMuLENT#105">53.Kxg4</a> měl Buki dámu a DJ už jen pěšce na b4 a h3. Ten druhý se právě proměnil v dámu. <b>Bílý na tahu. Co zahrajete?</b> Máte na to asi tak vteřinu.</p>
+      <board json='{"id":"qiMuLENT", "startPlay":112, "orientation":"white"}' style="display: flow-root"/>
+      <p>Kdo jste zahráli <b>57.Dxh1</b>, máte bod. Buki dal šach <b>57.Dh2+</b>. O jedno políčko vedle! Po <b>57…Dxh2</b> bylo po dámě. DJ si došel i s druhým pěšcem a v 69. tahu dal Bukimu mat dvěma dámami.</p>
+      <h3>Dvakrát stejný dárek</h3>
+      <p><img src="img/players/mozkomor.png" class="img100 right" alt="mozkomor">Dvakrát nabídl mozkomor Bukowskicovi <b>královský gambit</b>. Dvakrát ho Buki přijal. A dvakrát dostal na frak!</p>
+      <p><a href="https://lichess.org/aBowBs0l#99">Poprvé</a> spadl Bukimu praporek. <a href="https://lichess.org/SFzxdgDw#23">Podruhé</a> mu mozkomor obětoval střelce na h6, sebral dámu na f6 a na h7 mu dal mat. Nechť řady královských gambiterů houstnou!</p>
+      <p><img src="img/players/polgu.png" class="img100 left" alt="Polgu">Ve <b>42 ze 60 partií</b> rozhodl čas. Polgu takhle urval všechny tři výhry. V <a href="https://lichess.org/p7EG64zL/black#90">téhle partii</a> si Rychlý Lenochod k věži pořídil ještě dámu. Polgu popošel pěšcem na b2. A Lenochod už tak rychlý nebyl…</p>
+      <h3>A co na to rating?</h3>
+      <p>U některých z nás si Lichess za bulletový rating ještě psal otazník. A elo lítalo jak splašené! Pajk013 za jedinou partii <b>+101</b>. Mozkomor za obě výhry nad Bukim <b>+92 a +83</b>. A za <a href="https://lichess.org/0RnrJYJ4">prohru s Tekelem</a> zase <b>−80</b>.</p>
+      <p>Za půl hodiny si mozkomor polepšil o <b>170</b> bodů, Tekele o <b>127</b>. A pořadatel Jouzoleán? Ten nám jich pod stromeček nadělil <b>272</b>. 🎄</p>`
   }
 
 ];
