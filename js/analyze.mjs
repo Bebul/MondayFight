@@ -2,7 +2,7 @@
 import {MFPodium} from "./podium.mjs"
 import {toNDJson, download, getPlayers} from "./mondayFight.mjs"
 import {getStreaks} from "./cross.mjs"
-import {getTournamentId} from "./tournamentsData.mjs"
+import {getTournamentId, isTimeForfeit} from "./tournamentsData.mjs"
 import {Chess, SQUARES} from "../chess.js/esm-1.4.0/chess.mjs"
 
 export function processAnalyze(data) {
@@ -694,7 +694,7 @@ async function analyzeMoves(g, t, report, chessP) {
 
   if (GM) analyzeGM(GM, history, sideGM)
 
-  analyzeBishopSac(g, history, stats);
+  if (!isTimeForfeit(g)) analyzeBishopSac(g, history, stats)
 
   // now mate
   let mate = (g.status==="mate") ? function(){
@@ -776,6 +776,7 @@ export async function addStats(g, t, report, chess) {
           if (result.queens[color] > 2) stats.queens = result.queens[color]
           if (result.monkey[color] >= 5) stats.monkey = result.monkey[color]
           if (result.bishopSac) stats.bishopSac = true
+          else delete stats.bishopSac
           if (result.pawns[color] > 2) stats.pawns = result.pawns[color]
             if (g.winner==side && result.mate) stats.mate = result.mate
           if (Object.keys(stats).length > 0) {
@@ -809,7 +810,9 @@ export async function addStats(g, t, report, chess) {
             if (stats.mate && stats.mate.garde) console.log(`${g.id} Mate-Garde`)
 
             player.stats = stats
-          } // and add it finally
+          } else if (player.stats) {
+            delete player.stats
+          }
         }
       }
     )

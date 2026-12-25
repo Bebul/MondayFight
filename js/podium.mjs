@@ -1,5 +1,5 @@
 /* jshint -W033, esversion: 6 */
-import {MF} from "./tournamentsData.mjs"
+import {MF, isTimeForfeit} from "./tournamentsData.mjs"
 import {Chess} from "../chess.js/esm-1.4.0/chess.mjs"
 import {
   defaultBoardConfig,
@@ -824,6 +824,14 @@ function collectSpecAchievementDecorations(player, tournamentID, gameID) {
   return decorations
 }
 
+function isFastWin(game, wins) {
+  return wins && game.ply > 2 && game.ply < 19 && !isTimeForfeit(game)
+}
+
+function isBishopSacWin(game, wins, stats) {
+  return wins && stats.bishopSac && !isTimeForfeit(game)
+}
+
 export function collectAchievements(data, tournamentID, games) {
   let tournament = data.findTournament(tournamentID)
   let achievements = []
@@ -861,14 +869,14 @@ export function collectAchievements(data, tournamentID, games) {
     for (let color in g.players) {
       let wins = g.winner === color
       let player = g.players[color]
-      if (g.ply && g.ply<19 && wins && g.ply>2 && g.status !== "timeout") achievements.push(new AchievementFastGame(player, g.ply, g.id))
+      if (isFastWin(g, wins)) achievements.push(new AchievementFastGame(player, g.ply, g.id))
       if (player.stats) {
         let stats = player.stats
         if (stats.monkey) achievements.push(new AchievementMonkey(player, stats.monkey, g.id))
         if (stats.queens) achievements.push(new AchievementQueens(player, stats.queens, g.id))
         if (stats.sensation) achievements.push(new AchievementSensation(player, g.id))
         if (stats.broken) achievements.push(new AchievementBrokenChain(player, g.id, stats.broken))
-        if (stats.bishopSac && wins) achievements.push(new AchievementBishopSac(player, g.id))
+        if (isBishopSacWin(g, wins, stats)) achievements.push(new AchievementBishopSac(player, g.id))
         if (stats.pawns) achievements.push(new AchievementPawns(player, stats.pawns, g.id))
         if (stats.highest) achievements.push(new AchievementPersonalBest(player, g.id, stats.highest))
         if (stats.best) achievements.push(new AchievementBest(player, g.id))
@@ -1315,7 +1323,7 @@ function getDecorationTrophies(game, player, wins) {
   if (game.ply && game.ply<19 && game.status==='draw') decorations.push("&#128064;") //👀
   if (game.status === 'noStart' && !wins) decorations.push("&#9940;")
   if (player.berserk == true) decorations.push("&#9889;")
-  if (game.ply && game.ply<19 && wins && game.ply>2 && game.status !== "timeout") decorations.push("&#128640;")
+  if (isFastWin(game, wins)) decorations.push("&#128640;")
   if (game.ply && game.ply>=200) decorations.push("&#9200;")
   if (game.overtime) decorations.push("⏱")
   if (player.stats) {
@@ -1325,7 +1333,7 @@ function getDecorationTrophies(game, player, wins) {
     if (stats.lucky) decorations.push("&#8987;")
     if (stats.sensation) decorations.push("&#10024;")
     if (stats.broken) decorations.push("&#128165;") // 💥
-    if (stats.bishopSac && wins) decorations.push("<span style='color:red'>&#9815;</span>")
+    if (isBishopSacWin(game, wins, stats)) decorations.push("<span style='color:red'>&#9815;</span>")
     if (stats.pawns) decorations.push("&#x1F6A6;")
     if (stats.highest) decorations.push("🥇")
     if (stats.worst) decorations.push("😱")

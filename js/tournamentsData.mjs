@@ -1,6 +1,10 @@
 /* jshint -W033, esversion: 6 */
 import {involvedInGambit, playsGambit} from "./podium.mjs";
 
+export function isTimeForfeit(game) {
+  return game.status === "outoftime" || game.status === "timeout"
+}
+
 export function getTournamentId(game) {
   if (game.tournament) return game.tournament
   if (game.arenaTour) return game.arenaTour.id
