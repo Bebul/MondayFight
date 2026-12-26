@@ -6,6 +6,7 @@ import {addNewGamesStats} from "./analyze.mjs"
 import {Avatars, getTrophies, getTipHtml, MFPodium, collectAchievements} from "./podium.mjs"
 import {tournamentSpec} from "../data/tournamentSpecs.mjs";
 import {initImagePuzzles} from "./imagePuzzle.mjs"
+import {performanceAchievements, tournamentPerformances} from "./performance.mjs"
 
 function playerRank(fight, playerName) {
   let player = fight.standing.players.find( pl => pl.name==playerName )
@@ -732,6 +733,7 @@ export function collectHallOfFameAchievements(data, fights) {
     let ix = data.findTournamentIx(id)
     let games = data.tournamentGames()[ix]
     let newAchievements = collectAchievements(data, id, games, achievements)
+    newAchievements.push(...performanceAchievements(fight))
     newAchievements.forEach(a => {
       a.ix = ix
       a.t = id
@@ -752,17 +754,14 @@ export function collectHallOfFameAchievements(data, fights) {
     let items = grouped[a]
     let pl = Object.groupBy(items, (a) => plId(a).toLowerCase())
     let players = []
-    Object.entries(pl).map(([id, a]) => {
-      let count = a.length
-      let maxIx = -Infinity;
-      let tournament = ""
-      for (const item of a) {
-        if (item.ix > maxIx) {
-          maxIx = item.ix;
-          tournament = item.t
-        }
-      }
-      players.push({id: plId(a[0]), count: count, last: maxIx, tournament: tournament})
+    Object.values(pl).forEach(entries => {
+      // Link records to the best performance and other awards to the latest occurrence.
+      const selected = entries.reduce((best, item) => {
+        if (item.record !== best.record) return item.record > best.record ? item : best
+        return item.ix > best.ix ? item : best
+      })
+      players.push({id: plId(entries[0]), count: selected.record ?? entries.length,
+        last: selected.ix, tournament: selected.t})
     })
     players.sort((a,b) => b.count - a.count - 1e-3 * (b.last - a.last))
     let s = {
@@ -772,7 +771,8 @@ export function collectHallOfFameAchievements(data, fights) {
     }
     stats.push(s)
   }
-  stats.sort((a,b) => (b.data.points || 1) - (a.data.points || 1))
+  stats.sort((a,b) => (a.data.points === 0) - (b.data.points === 0) ||
+    (b.data.points ?? 1) - (a.data.points ?? 1))
 
   return stats
 }
@@ -874,6 +874,7 @@ export function createHallOfFamePlyerList(achievements, id) {
 
   let pl = new Map()
   achievements.forEach(a => {
+    if (a.data.points === 0) return
     a.players.forEach(p => {
       let player = pl.get(p.id.toLowerCase()) || {id:p.id, points:0}
       player.points += p.count * Math.floor(a.data.points || 1)
@@ -993,12 +994,13 @@ export function createHallOfFame(data, fights, achievementsId, playerListId) {
       let color = (i<1) ? "crown" : (i < 2 ? "silver" : (i < 3 ? "bronze" : "offline"));
       let p = a.players[i]
       if (p) {
-        lines += `<li><a class="${color} user-link ulpt" href="index.html?mf=${p.tournament}"><i class="line"></i>${p.id}</a>${p.count}</li>`
+        const value = a.data.record !== undefined && p.count > 0 ? "+" + p.count : p.count
+        lines += `<li><a class="${color} user-link ulpt" href="index.html?mf=${p.tournament}"><i class="line"></i>${p.id}</a>${value}</li>`
       }
     }
     let desc = (a.data.hof || a.data.desc).toLowerCase().replaceAll("<br>", " ")
     let img =""
-    if (a.data.img) img = `<img src="img/achievements/${a.data.img}" width="40px" style="margin:0 5px 0 -5px"/>`
+    if (a.data.img) img = `<img src="img/achievements/${a.data.img}" width="40px" style="max-height:40px;object-fit:contain;margin:0 5px 0 -5px"/>`
     else {
       img = '<div style="position:relative;max-width:50px; max-height:40px;margin:0 5px 0 -5px">' +
           `<img src="img/achievements/${a.data.frame}" width="40px"/>` +
@@ -2201,24 +2203,15 @@ export function updateSpecificTournamentHtml(divId, data, games) {
 
 export function updateTournamentHtmlAuto(divId, tournamentId, data) {
   let fight = data.findTournament(tournamentId)
-  let borec = fight.standing.players.reduce(function(current, player) {
-    if (current) {
-      if (player.performance - player.rating > current.performance - current.rating &&
-        player.points && player.points[0] >= 2 && player.points[0]+player.points[1] >= 4) return player
-      else return current
-    } else if (player.points && player.points[0] >= 2 && player.points[0]+player.points[1] >= 4) return player
-    else return null
-  }, null)
+  const [borec] = tournamentPerformances(fight)
   let borecAvg = fight.standing.players.reduce(function(current, player) {
-    if (current) {
-      if (player.avgOponent > current.avgOponent &&
-        player.points[0]+player.points[1] >= 4) return player
-      else return current
-    } else if (player.points[0]+player.points[1] >= 4) return player
-    else return null
+    if (!player.points || player.points[0] + player.points[1] < 4) return current
+    return !current || player.avgOponent > current.avgOponent ? player : current
   }, null)
-  document.getElementById(divId).innerHTML = `<span class="player-blue"><b>${borec.name}</b></span> zahrál o ${borec.performance - borec.rating} lépe, než odpovídá jeho ratingu. Gratulujeme!
-     <span class="player-blue"><b>${borecAvg.name}</b></span> čelil nejtěžším soupeřům s ratingem ${borecAvg.avgOponent} v průměru.
+  const congratulations = borec ? `<span class="player-blue"><b>${borec.name}</b></span> zahrál o ${borec.difference} lépe, než odpovídá jeho ratingu. Gratulujeme!` : ""
+  const opponents = borecAvg ? `<span class="player-blue"><b>${borecAvg.name}</b></span> čelil nejtěžším soupeřům s ratingem ${borecAvg.avgOponent} v průměru.` : ""
+  document.getElementById(divId).innerHTML = `${congratulations}
+     ${opponents}
      `
 }
 
