@@ -33,3 +33,20 @@ Složený obrázek i řešení lze kliknutím otevřít v plné velikosti.
 Testy logiky puzzle: `node --test tests/imagePuzzle.test.mjs`.
 Pro lokální náhled statického webu: `python -m http.server 8765 --bind 127.0.0.1`.
 
+
+## PlayOFF 2026
+
+Na stránce `index.html?mf=playOFF2026` se před první partií zobrazí nasazení z
+`data/playoff2026.mjs`. Po importu stránka přepočítá pavouka z partií turnaje
+při každém načtení. Tlačítko pod pavoukem uloží PNG 2560 × 1440 px.
+
+Pro přidání jedné nebo více dohraných partií spusťte v kořeni projektu
+`node Scripts/mfPlayOFF.mjs ID_PARTIE_1 ID_PARTIE_2`. Zástupné hodnoty nahraďte
+osmiznakovými ID skutečných partií z Lichess. Lze je oddělit mezerou i čárkou.
+Skript stáhne jen nová ID a dosavadní partie zachová. Zveřejněte společně
+změny v `data/tournaments.ndjson` a `data/tournamentGames.ndjson`.
+
+V základní sérii postupuje první hráč s alespoň 3½ body. Po 3:3 rozhodne
+první kompletní dvojice partií rozstřelu, po které hráči nemají shodné skóre.
+Každá partie rozstřelu se započítá samostatně. Kontumaci bez partií nelze
+z těchto dat zjistit.

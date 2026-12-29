@@ -6,6 +6,7 @@ import {addNewGamesStats} from "./analyze.mjs"
 import {Avatars, getTrophies, getTipHtml, MFPodium, collectAchievements} from "./podium.mjs"
 import {tournamentSpec} from "../data/tournamentSpecs.mjs";
 import {initImagePuzzles} from "./imagePuzzle.mjs"
+import {renderPlayoff} from "./playoffView.mjs"
 import {performanceAchievements, tournamentPerformances} from "./performance.mjs"
 
 function playerRank(fight, playerName) {
@@ -1864,7 +1865,7 @@ function createStatsBar4GameList(arrayData, id, vw, colorListPar) {
     chart.draw(data, options)
   }
 
-  if (barElement != null) {
+  if (barElement != null && globalThis.google?.charts) {
     // Load google charts
     google.charts.load('current', {'packages':['corechart']})
 
@@ -2187,8 +2188,9 @@ export function updateSpecificTournamentHtml(divId, data, games) {
   if (s) {
     let {html, playOFF, init} = tournamentSpecHtml(tournament, games)
     document.getElementById(divId).innerHTML = html
-    if (playOFF) document.getElementById(divId + '-play-off').innerHTML = playOFF
-    else document.getElementById(divId + '-play-off').innerHTML = ""
+    const panel = document.getElementById(divId + '-play-off')
+    if (s.bracket) renderPlayoff(panel, s.bracket, games.games)
+    else panel.innerHTML = playOFF || ""
     if (s.init) s.init()
     init.forEach(f => f())
     initImagePuzzles(document.getElementById(divId))

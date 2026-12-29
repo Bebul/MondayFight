@@ -1,4 +1,5 @@
 /* jshint -W033, esversion: 6 */
+import {playoff2026} from "./playoff2026.mjs"
 
 export var tournamentSpec = [
   {id: "pwCJHYPg", html: "", achievements: [{achievement: "reporter", player: "bukowskic", id: "kKsQ2Krl"}]},
@@ -1497,6 +1498,10 @@ export var tournamentSpec = [
         "<video width='100%' controls>\n" +
         "  <source src=\"img/jouza.mp4\" type=\"video/mp4\">\n" +
         "</video>"
+  }, {
+    id: "playOFF2026",
+    bracket: playoff2026,
+    html: "<h1>PlayOFF 2026</h1><a href='#tournament-spec-play-off'>Pavouk Turnaje šampionů</a>"
   }, {
     id: "playOFF2025",
     achievements: [{achievement: "pink", player: "HGlockk", id: "ABgcbU37", desc: "Hrozně to tu hrotíte!"},{achievement: "pink", player: "Daniel_Cervenka", id: "iQ6JNYFw", desc: "Hraje aspoň tipovačku!"},

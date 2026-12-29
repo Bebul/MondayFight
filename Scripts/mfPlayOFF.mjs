@@ -4,12 +4,16 @@ import {LAPI} from "../js/lichessAPIdownloader.mjs"
 import { Chess } from '../chess.js/esm-1.4.0/chess.mjs'
 import {addStats} from "../js/analyze.mjs"
 import {toNDJson} from "../js/mondayFight.mjs"
+import {buildPlayoff, isFinishedGame} from "../js/playoff.mjs"
+import {playoff2026} from "../data/playoff2026.mjs"
+import {pathToFileURL} from "node:url"
 
 import { createRequire } from 'module'
 const require = createRequire(import.meta.url)
 const fs = require('fs')
 
 let playOFF = {
+  '2026': {seed: playoff2026.seeds},
   '2020': {
     games: 'cGxenlml,Gkn8cp7M,Ft0bV7lB,0Qvd54AS,VxT4hqjh,hlDAnxLT,' + // bebul-mates78
       'M4mDv7Yp,Xd77prwr,XHPJQixX,2WPiZQjq,VvJfbnsC,LQBrU2J2,0PV0J1dX,sYE9rYFE,' + // Travinho-RychlyLenochod
@@ -261,7 +265,117 @@ async function extractTournamentData(data, tournament, games, playOFFId, seed, y
     p.score = p.sheet.scores.split('').reduce((a,c) => a + Number(c), 0)
   })
 
-  // find duels and determine rank
+  if (playOFFId === '2026') {
+    const bracket = buildPlayoff(seed, games)
+    tournament.isFinished = Boolean(bracket.final.winner)
+    // Survivors first. Players eliminated in the same round retain seed order.
+    const eliminated = new Map()
+    bracket.rounds.forEach((matches, round) => {
+      for (const match of matches) {
+        if (!match.winner) continue
+        const loser = match.players.find(p => p !== match.winner)
+        eliminated.set(loser.id, round)
+      }
+    })
+    for (const p of tournament.standing.players) {
+      const id = p.name.toLowerCase()
+      const stage = eliminated.get(id) ?? bracket.rounds.length
+      p.rank = (bracket.rounds.length - stage) * seed.length + seed.findIndex(name => name.toLowerCase() === id)
+    }
+  } else {
+    rankArchive(tournament, games, seed)
+  }
+  tournament.standing.players.sort((a,b) => a.rank - b.rank)
+  for (let i=0; i<tournament.standing.players.length; i++) {
+    tournament.standing.players[i].rank = i+1
+  }
+
+  // Podium
+  tournament.podium = []
+  for (let i = 0; i<3; i++) {
+    let player = tournament.standing.players[i]
+    if (player) {
+      let pl = JSON.parse(JSON.stringify(player))
+      pl.nb = {
+        game: player.sheet.scores.length,
+        berserk: 0,
+        win: player.sheet.scores.split('').filter(p => p > 1).length
+      }
+      tournament.podium.push(pl)
+    }
+  }
+
+  let chess = new Chess()
+  ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Provide Game statistics
+  async function nextStat(games) {
+    let timeout = 0
+    const promiseTimeout = time => result => new Promise(resolve => setTimeout(resolve, time, result));
+    let g = games.shift()
+    if (g) {
+      await addStats(g, tournament, undefined, chess)
+        .then(promiseTimeout(timeout))
+        .then(result => nextStat(games))
+    }
+  }
+
+  let gamesCopy = []
+  games.forEach(g => gamesCopy.push(g)) // shallow copy is sufficient
+  await nextStat(gamesCopy)
+
+  // the date of the first match. It must be set after addStats!
+
+  tournament.startsAt = function() {
+    let createdAt = null
+    if (year) {
+      createdAt = new Date(Number(year), 11, 31, 20)
+    } else {
+      createdAt = games.map(g => g.createdAt).reduce(function (a, g) {
+        if (g < a) return g
+        else return a
+      })
+    }
+    let d = new Date(createdAt)
+    let dateString = d.getFullYear() + "-" +
+        ("0" +(d.getMonth()+1)).slice(-2) + "-" +
+        ("0" + d.getDate()).slice(-2) + "T" +
+        ("0" + d.getHours()).slice(-2) + ":" +
+        ("0" + d.getMinutes()).slice(-2) + ":" +
+        ("0" + d.getSeconds()).slice(-2) + ".000Z";
+    return dateString
+  }()
+
+  games.reverse() // The website lists the most recent game first.
+  return tournament
+}
+
+export async function createPlayOFFTournament(data, playOFFId, ids = []) {
+  let theGames
+  if (playOFFId === '2026') {
+    const existing = data.tournamentGames().find(t => t.id === 'playOFF' + playOFFId)?.games || []
+    const known = new Set(existing.map(game => game.id))
+    const missing = [...new Set(ids)].filter(id => !known.has(id))
+    if (!missing.length) throw new Error('Zadej ID nových partií PlayOFF z Lichess.')
+    if (missing.some(id => !/^[a-zA-Z0-9]{8}$/.test(id))) throw new Error('Neplatné ID partie.')
+    const downloaded = await LAPI.lichessAPI().games(missing.join(','))
+    const byId = new Map(downloaded.map(g => [g.id, g]))
+    const added = missing.map(id => byId.get(id))
+    const players = new Set(playOFF[playOFFId].seed.map(name => name.toLowerCase()))
+    if (added.some(g => !g?.moves || !isFinishedGame(g) ||
+        !players.has(g.players.white.user?.id) || !players.has(g.players.black.user?.id))) {
+      throw new Error('Některá partie chybí, není dohraná nebo obsahuje hráče mimo PlayOFF.')
+    }
+    theGames = existing.concat(added)
+  } else {
+    theGames = playOFF[playOFFId].dwnl || await LAPI.lichessAPI().games(playOFF[playOFFId].games)
+  }
+  let t = JSON.parse(JSON.stringify(playOFF.tournamentSkeleton))
+  let tournament = await extractTournamentData(data, t, theGames, playOFFId, playOFF[playOFFId].seed, playOFFId)
+
+  return [tournament, theGames]
+}
+
+function rankArchive(tournament, games, seed) {
   let duels = {}
   games.forEach(g => {
     let p1 = g.players.white.user.name
@@ -331,112 +445,19 @@ async function extractTournamentData(data, tournament, games, playOFFId, seed, y
       p.rank = 100000 * ranks[p.name] - p.performance
     }
   })
-  tournament.standing.players.sort((a,b) => a.rank - b.rank)
-  for (let i=0; i<tournament.standing.players.length; i++) {
-    tournament.standing.players[i].rank = i+1
-  }
-
-  // Podium
-  tournament.podium = []
-  for (let i = 0; i<3; i++) {
-    let player = tournament.standing.players[i]
-    if (player) {
-      let pl = JSON.parse(JSON.stringify(player))
-      pl.nb = {
-        game: player.sheet.scores.length,
-        berserk: 0,
-        win: player.sheet.scores.split('').filter(p => p > 1).length
-      }
-      tournament.podium.push(pl)
-    }
-  }
-
-  let chess = new Chess()
-  ////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Provide Game statistics
-  async function nextStat(games) {
-    let timeout = 0
-    const promiseTimeout = time => result => new Promise(resolve => setTimeout(resolve, time, result));
-    let g = games.shift()
-    if (g) {
-      await addStats(g, tournament, undefined, chess)
-        .then(promiseTimeout(timeout))
-        .then(result => nextStat(games))
-    }
-  }
-
-  let gamesCopy = []
-  games.forEach(g => gamesCopy.push(g)) // shallow copy is sufficient
-  await nextStat(gamesCopy)
-
-  // the date of the first match. It must be set after addStats!
-
-  tournament.startsAt = function() {
-    let createdAt = null
-    if (year) {
-      createdAt = new Date(2025, 11, 31, 20)
-    } else {
-      createdAt = games.map(g => g.createdAt).reduce(function (a, g) {
-        if (g < a) return g
-        else return a
-      })
-    }
-    let d = new Date(createdAt)
-    let dateString = d.getFullYear() + "-" +
-        ("0" +(d.getMonth()+1)).slice(-2) + "-" +
-        ("0" + d.getDate()).slice(-2) + "T" +
-        ("0" + d.getHours()).slice(-2) + ":" +
-        ("0" + d.getMinutes()).slice(-2) + ":" +
-        ("0" + d.getSeconds()).slice(-2) + ".000Z";
-    return dateString
-  }()
-
-  let gamesJSON = JSON.stringify({id: tournament.id, games: games.reverse()}) // For some reason it must be reversed
-  let tournamentJSON = JSON.stringify(tournament)
-  console.log(tournamentJSON)
-  console.log(gamesJSON)
-  return tournament
 }
 
-export async function createPlayOFFTournament(data, playOFFId) {
-  let theGames = playOFF[playOFFId].dwnl || await LAPI.lichessAPI().games(playOFF[playOFFId].games)
-  let t = JSON.parse(JSON.stringify(playOFF.tournamentSkeleton))
-  let tournament = await extractTournamentData(data, t, theGames, playOFFId, playOFF[playOFFId].seed, playOFFId)
-
-  return [tournament, theGames]
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const file = name => new URL("../data/" + name, import.meta.url)
+  const read = name => fs.readFileSync(file(name), "utf8")
+  const ndjson = name => read(name).trim().split("\n").map(line => JSON.parse(line))
+  const ids = process.argv.slice(2).flatMap(arg => arg.split(",")).filter(Boolean)
+  const data = await LoadMFData(() => {}, ndjson("tournaments.ndjson"),
+    ndjson("tournamentGames.ndjson"), JSON.parse(read("streaks.json")))
+  const [tournament, games] = await createPlayOFFTournament(data, "2026", ids)
+  data.addTournaments([tournament])
+  data.addGames({id: tournament.id, games})
+  fs.writeFileSync(file("tournaments.ndjson"), toNDJson(data.jouzoleanAndBebulsTournaments()))
+  fs.writeFileSync(file("tournamentGames.ndjson"), toNDJson(data.tournamentGames()))
+  console.log(tournament.id, games.length, "partií", tournament.isFinished ? "dohráno" : "rozehráno")
 }
-
-function ndjson2array(text) {
-  let json = "[" + text.replace(/\n{/g, ",{") + "]"
-  return json
-}
-
-function parse(json) {
-  return JSON.parse(json)
-}
-
-const loadData = (path) => {
-  try {
-    return fs.readFileSync(path, 'utf8')
-  } catch (err) {
-    console.error(err)
-    return false
-  }
-}
-
-function process(data) {
-  createPlayOFFTournament(data, '2025')
-    .then( v => {
-      let [tournament, games] = v
-      data.addTournaments([tournament])
-      data.addGames({id: tournament.id, games: games})
-      fs.writeFileSync('../data/tournaments.ndjson', toNDJson(data.jouzoleanAndBebulsTournaments()))
-      fs.writeFileSync('../data/tournamentGames.ndjson', toNDJson(data.tournamentGames()))
-    })
-}
-
-let loadedTounaments = parse(ndjson2array(loadData("../data/tournaments.ndjson")))
-let loadedGames = parse(ndjson2array(loadData("../data/tournamentGames.ndjson")))
-let loadedStreaks = parse(loadData("../data/streaks.json"))
-
-LoadMFData(process, loadedTounaments, loadedGames, loadedStreaks)

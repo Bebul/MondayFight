@@ -402,6 +402,8 @@
   import {MFPodium} from "./js/podium.mjs"
   import {createGameListTable, createLeagueTable, updateSpecificTournamentHtml, updateTournamentHtmlAuto} from "./js/mondayFight.mjs"
   import {createOpeningsTable} from "./js/cross.mjs"
+  import {tournamentSpec} from "./data/tournamentSpecs.mjs"
+  import {renderPlayoff} from "./js/playoffView.mjs"
 
   let mfId = null
   function mainPage(data) {
@@ -412,6 +414,14 @@
     data.mfId = mfId
     if (mfId !== null) {
       let ix = data.findTournamentIx(mfId)
+      // The draw is available before the first Lichess games have been imported.
+      const bracket = tournamentSpec.find(spec => spec.id === mfId)?.bracket
+      if (bracket && (!data.tournamentGames()[ix]?.games.length || !data.findTournament(mfId))) {
+        document.querySelector(".mfColumns").style.display = "none"
+        MFPodium.updateBackground(mfId)
+        renderPlayoff(document.getElementById("tournament-spec-play-off"), bracket, data.tournamentGames()[ix]?.games || [])
+        return
+      }
       if (ix >= 0) data.currentGameListTableIx = ix
     }
 

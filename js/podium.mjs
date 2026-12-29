@@ -59,6 +59,7 @@ function getPlayerPodiumHTML(gambler, showBullet = false, specClass="") {
 }
 
 function getPodiumHTML(tournament) {
+  if (tournament.id.startsWith("playOFF") && !tournament.isFinished) return ""
   let podium = tournament.podium
   let showBullet = tournament.perf.name.toLowerCase()=="bullet"
   let spec = ""
@@ -913,6 +914,7 @@ export function collectAchievements(data, tournamentID, games) {
     }
   })
 
+  if (tournament.id.startsWith("playOFF") && !tournament.isFinished) return achievements
   let winner = tournament.podium[0]
   let winnerWinsAll = games.games.every(function(g) {
     if (g.players.white.user && (g.players.white.user.id === winner.name || g.players.white.user.name === winner.name)) {
