@@ -1,25 +1,15 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0, target-densitydpi=device-dpi"/>
-    <meta http-equiv="Cache-Control" content="max-age=3600" />
     <meta charset="UTF-8">
-    <title>"Monday Fight Tournaments Cards"</title>
-    <link href="dist/css/tabulator.min.css" rel="stylesheet">
-    <link rel="icon" type="image/png" href="favicon.png"/>
-
-    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-
-    <script type="text/javascript" src="dist/js/tabulator.min.js"></script>
-    <script type="text/javascript" src="pgn/pgn-bundle.js"></script>
-
-    <script type="text/javascript" src="js/minimal.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Duelové kartičky · Monday Fights Arena</title>
+    <link rel="icon" type="image/png" href="favicon.png">
     <script defer src="js/menu.js"></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="css/lichess-analyze-lite.css">
     <link rel="stylesheet" href="css/mf.css">
     <link rel="stylesheet" href="css/time-slider.css">
+    <link rel="stylesheet" href="css/cards.css">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CX3WGLDEW7"></script>
@@ -27,79 +17,70 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-CX3WGLDEW7');
     </script>
 </head>
-
 <body>
+<header class="mondayFightCaption">
+    <button class="menu-toggle" type="button" data-mf-menu-toggle aria-controls="myLinks" aria-expanded="false" aria-label="Otevřít navigační menu">
+        <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 3H25M1 11H25M1 19H25"/></svg>
+    </button>
+    <a class="brand" href="index.html">Monday Fights Arena</a>
+    <div class="topnav"><div id="myLinks" data-mf-menu hidden></div></div>
+    <a class="bracket-link" href="index.html?mf=playOFF2026">Pavouk PlayOFF 2026 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L11 1M2 1H11V10"/></svg></a>
+</header>
 
-<div class="body">
-
-    <div class="mondayFightCaption">
-        <img src="img/pohar.png" style="position: absolute; z-index: -1; height:80px; float:left; margin:-2px -20px 0 0px"/>
-        <span class="icon">
-            <button class="menu-toggle" type="button" data-mf-menu-toggle aria-controls="myLinks" aria-expanded="false" aria-label="Otevřít navigační menu">
-                <i class="fa fa-bars hamburger" aria-hidden="true"></i>
-            </button>
-        </span>
-        <span class="captionText">Vyzyvatelské kartičky</span>
-        <div class="topnav">
-            <div id="myLinks" data-mf-menu hidden></div>
-        </div>
-    </div>
-
-    <br>
-    <div id="seasons"></div>
-    <div id="slider" class="time-slider" style="margin-bottom:30px"></div>
-    <div>
-        <form id="selectPlayer1" style="float: left">
-            <label for="players1">Vyber hráče:</label>
-            <select id="players1">
-            </select>
-        </form>
-        <form id="selectPlayer2" style="float: left; margin-left: 10px">
-            <select id="players2">
-            </select>
-        </form>
-    </div>
-    <div style="clear: both; padding-bottom: 15px">
-        <form id="selectTitle">
+<main>
+    <section class="editor">
+        <h1>Duelová kartička</h1>
+        <fieldset id="controls" disabled>
+            <div class="fields">
+                <label>První hráč<select id="players1"></select></label>
+                <label>Druhý hráč<select id="players2"></select></label>
+            </div>
+            <label for="title">Nadpis</label>
             <select id="title">
-                <option value="Duel">Duel</option>
-                <option value="Kvalifikace">Kvalifikace</option>
-                <option value="Osmifinále">Osmifinále</option>
-                <option value="Čtvrtfinále">Čtvrtfinále</option>
-                <option value="Semifinále">Semifinále</option>
-                <option value="Finále">Finále</option>
-                <option value="Bronz">Bitva o bronz</option>
-                <option value="Empty"></option>
+                <option>Duel</option>
+                <option>Kvalifikace</option>
+                <option>Osmifinále</option>
+                <option>Čtvrtfinále</option>
+                <option>Semifinále</option>
+                <option>Finále</option>
+                <option>Bitva o bronz</option>
+                <option value="">Bez nadpisu</option>
             </select>
-        </form>
-        <button id="createCard">Vyrob kartičku</button>
+            <div class="fields">
+                <label>Datum <small>volitelné</small><input type="date" id="date"></label>
+                <label>Čas <small>volitelný</small><input type="time" id="time"></label>
+            </div>
+            <details>
+                <summary>Období statistik <span id="period"></span></summary>
+                <div id="seasons"></div>
+                <div id="slider" class="time-slider"></div>
+            </details>
+        </fieldset>
+        <p id="status" role="status">Načítám hráče a statistiky…</p>
+        <button id="download" type="button" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2V16M6 10L12 16L18 10M3 16V21H21V16"/></svg>
+            Stáhnout kartičku v PNG
+        </button>
+    </section>
+    <div class="preview">
+        <canvas id="epicCard" width="1600" height="2000" role="img" aria-label="Náhled duelové kartičky"></canvas>
     </div>
-
-    <div style="clear: both; padding-bottom: 15px">
-        <canvas id="epicCard" width="400px" height="600px"></canvas>
-    </div>
-
+</main>
+<section id="positions" hidden>
+    <h2>Časté pozice ve vzájemných partiích</h2>
     <div id="mostlyAsWhite"></div>
     <div id="mostlyAsBlack"></div>
-</div>
-
+</section>
 <script type="module">
-  import {MF, LoadMFData} from "./js/tournamentsData.mjs"
-  import {criterionChanged, updatePlayerList, initCardsUI} from "./js/cross.mjs"
-
-  function mainPage(data) {
-    let theFights = MF.filterYear(data.mondayFights(), 2024)
-
-    initCardsUI(data, theFights)
-    criterionChanged(data, "players", updatePlayerList)
-  }
-
-  LoadMFData(mainPage)
+    import {LoadMFData} from "./js/tournamentsData.mjs"
+    import {initCardsUI} from "./js/cards.mjs"
+    LoadMFData(initCardsUI).catch(error => {
+      document.getElementById("status").textContent = "Načtení statistik se nezdařilo. Zkus obnovit stránku."
+      console.error(error)
+    })
 </script>
-
 </body>
 </html>

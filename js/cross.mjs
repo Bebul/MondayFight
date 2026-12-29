@@ -8,7 +8,6 @@ import {
   updateMostActivePlayer,
   updateGoogleBar,
   gameListTable,
-  drawEpicCard,
   getLeagueDataOfPlayers
 } from "./mondayFight.mjs"
 import {positionAfter} from "./analyze.mjs"
@@ -683,7 +682,7 @@ function nonZero(value) {
 function updateMostOftenPositions(games, playerA, playerB) {
   function positionCaption(value, caption) {
     let percents = scorePercents(value.score)
-    return `<h3 style="margin-bottom:0">${value.opening.name}</h3><div class="explorer-box" style="width: 100%">
+    return `<h3 style="margin-bottom:0">${value.opening?.name || "Bez názvu"}</h3><div class="explorer-box" style="width: 100%">
 <table class="moves">
 <tbody>
         <tr>
@@ -775,58 +774,35 @@ export function criterionChanged(data, tableId, createTableF) {
   createTableF(data, MF.filterSeason(data.mondayFights(), season), tableId, criterion, season)
 }
 
-function filterDuels(data, theFights, player1, player2) {
-  let duels = []
-  theFights.forEach(f => {
-      let games = data.tournamentGames().find(tg => tg.id==f.id);
-      if (games !== undefined) games.games.forEach(g => {
-          if (g.players.white.user.name === player1 && g.players.black.user.name === player2) {
-            duels.push(g)
-          }
-        }
-      )
+export function duelStats(data, fights, names) {
+  const league = getLeagueDataOfPlayers(data, fights)
+  const scores = getScores(data, names, fights)
+  const mutualScores = getCrossScores(data, names, fights)
+  const players = names.map(name => ({name}))
+  fastestMutualMate(data, fights, players)
+
+  function mostFrequent(filter) {
+    return getOpeningsData(data, fights, filter, true)
+      .reduce((best, opening) => !best || best.count < opening.count ? opening : best, null)
+  }
+
+  return players.map((player, index) => {
+    const asWhite = game => game.players.white.user.name === player.name
+    const mutual = mostFrequent(g => asWhite(g) && g.players.black.user.name === names[1 - index])
+    const opening = mutual?.count >= 3 ? mutual : mostFrequent(asWhite)
+    return {
+      name: player.name,
+      rank: league.find(p => p.name === player.name)?.rank,
+      points: mutualScores.get(player.name).get(names[1 - index])[0],
+      score: scores.get(player.name).slice(0, 2),
+      fastMate: player.fastMate,
+      opening: opening?.name
     }
-  )
-  return duels
+  })
 }
 
-function createEpicCard(data, theFights, selectId, criterion, season, verbose = true) {
-  function getValue(selectId) {
-    let e = document.getElementById(selectId);
-    let value = e.value;
-    return e.options[e.selectedIndex].text;
-  }
-  // theFights contain only relevant games selected by season
-  let league = getLeagueDataOfPlayers(data, theFights)
-  let player1 = getValue("players1")
-  let player2 = getValue("players2")
-  let title = getValue("title")
-  let crossData = getCrossData(data, theFights, [player1, player2], "score")
-  crossData.forEach( pl => {
-    // provide opening used between theese two if it was played at least 3 times
-    let white = pl
-    let black = (pl.name === player1) ? player2 : player1;
-    let duels = getOpeningsData(data, theFights, g => g.players.white.user.name === pl.name && g.players.black.user.name === black, true)
-    if (duels.length > 0) {
-      pl.opening = duels.reduce((p,c) => {
-        if (p.count < c.count) return c
-        else return p
-      })
-    }
-    if (! pl.opening || pl.opening.count < 3) {
-      let openings = getOpeningsData(data, theFights, g => g.players.white.user.name === pl.name, true)
-      pl.opening = openings.reduce((p,c) => {
-        if (p.count < c.count) return c
-        else return p
-      })
-    }
-    fastestMutualMate(data, theFights, crossData)
-  })
-
-  drawEpicCard(league, crossData, title, selectId)
-
-  let games = mutualGames(data, theFights, player1, player2)
-  updateMostOftenPositions(games.games, player1, player2)
+export function showDuelPositions(data, fights, first, second) {
+  updateMostOftenPositions(mutualGames(data, fights, first, second).games, first, second)
 }
 
 export function initDateSlider(data, dateChangedFunc) {
@@ -913,48 +889,3 @@ export function initDateSlider(data, dateChangedFunc) {
     }
   })
 }
-
-export function initCardsUI(data) {
-  document.getElementById("createCard").onclick = function() {
-    criterionChanged(data, "epicCard", createEpicCard)
-  }
-
-  initDateSlider(data, (data)=> criterionChanged(data, "players", updatePlayerList))
-}
-
-export function updatePlayerList(data, theFights, selectId, criterion, season, verbose = true) {
-  function populateSelect(itemsValues, id) {
-    let items = document.createDocumentFragment();
-
-    itemsValues.forEach(function(el) {
-      var option = document.createElement("option");
-      option.value = el;
-      option.innerHTML = el;
-
-      items.appendChild(option);
-    });
-
-    let select = document.getElementById(id)
-    let currentPlayer = ""
-    if (select.selectedIndex >= 0) {
-      currentPlayer = select.options[select.selectedIndex].text
-    } else {
-      currentPlayer = "bukowskic"
-    }
-    select.innerHTML = ""
-    select.appendChild(items);
-    select.value = currentPlayer
-  }
-
-  let players = getPlayers(theFights).sort(function(a, b){
-    let x = a.toLowerCase();
-    let y = b.toLowerCase();
-    if (x < y) {return -1;}
-    if (x > y) {return 1;}
-    return 0;
-  });
-
-  populateSelect(players, selectId + '1')
-  populateSelect(players, selectId + '2')
-}
-

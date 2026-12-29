@@ -1,0 +1,129 @@
+:root {
+    color-scheme: dark;
+    --gold: #e5ba76;
+    --line: #345260;
+    --muted: #a4bcc3;
+}
+body {
+    background: radial-gradient(ellipse at 68% 30%, #1a3b45, #091923 75%) fixed;
+    color: #f9f4e8;
+    font: 16px PlayoffText, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+}
+.mondayFightCaption, main, #positions {
+    box-sizing: border-box;
+    width: min(1120px, 94%);
+    margin: auto;
+}
+.mondayFightCaption {
+    display: flex;
+    align-items: center;
+    max-height: none;
+    padding: 21px 0;
+    position: relative;
+    background: none;
+    border-bottom: 1px solid var(--line);
+    gap: 18px;
+}
+.mondayFightCaption a { text-decoration: none }
+.menu-toggle, .mondayFightCaption .brand {
+    color: var(--gold);
+    display: flex;
+}
+.brand {
+    font: 600 14px PlayoffText, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+.bracket-link { color: #d7e5e6; margin-left: auto; font-size: 15px }
+.bracket-link:hover { color: var(--gold) }
+.topnav {
+    position: absolute;
+    top: 100%;
+    background: #193744;
+    box-shadow: 0 12px 24px #020e1277;
+    max-height: 80vh;
+    overflow-y: auto;
+    border-radius: 0 0 8px 8px;
+    width: 240px;
+}
+.topnav a, .topnav .mf-menu-group > summary { font-size: 16px }
+main {
+    display: grid;
+    grid-template-columns: minmax(320px, .82fr) minmax(0, 1fr);
+    gap: clamp(24px, 6vw, 90px);
+    align-items: start;
+    padding: 32px 0;
+}
+h1, h2 { font: 42px/1.2 FjallaOne, sans-serif; margin: 0 0 22px }
+fieldset { margin: 0; border: 0; padding: 0; min-width: 0 }
+label { display: block; font-size: 15px; color: #d2e3e5; min-width: 0 }
+small, #status { color: var(--muted); font-size: 13px }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+select, input, #download {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 45px;
+    padding: 0 10px;
+    margin: 7px 0 18px;
+    font: 16px PlayoffText, sans-serif;
+    color: #f9f4e8;
+    background: #112934;
+    border: 1px solid #44616c;
+    border-radius: 6px;
+}
+select, summary, #download { cursor: pointer }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
+details { border-block: 1px solid var(--line); margin-top: 4px }
+summary { padding: 16px 0; font-size: 15px }
+#period { float: right; color: var(--gold) }
+#seasons { display: flex; flex-wrap: wrap; gap: 6px }
+#seasons button {
+    background: #17323f;
+    color: white;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0 10px;
+    font-size: 14px;
+}
+#seasons button.active { color: var(--gold); border-color: var(--gold) }
+#slider { margin: 28px auto 55px; width: calc(100% - 60px) }
+#slider .noUi-value { font-size: 12px; color: #bfd0d3 }
+#slider .noUi-connect { background: var(--gold) }
+#status { line-height: 1.4; margin: 14px 0 6px }
+#download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #10232e;
+    background: var(--gold);
+    height: 49px;
+    border: 0;
+    font-weight: 700;
+}
+#download:disabled { opacity: .5; cursor: default }
+#download:enabled:hover { background: #f4ce90 }
+#epicCard:not([hidden]) { display: block; width: 100%; height: auto; box-shadow: 0 12px 40px #020e1266 }
+#positions { padding-block: 25px; border-top: 1px solid var(--line) }
+#positions:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    column-gap: 32px;
+}
+#positions h2 { font-size: 26px; grid-column: 1 / -1; margin-bottom: 0 }
+#positions > div:empty { display: none }
+#positions .bar .white, #positions .bar .draws { color: #091923 }
+#positions .moves td:first-child { overflow-wrap: anywhere; white-space: normal }
+#positions iframe { width: min(100%, 600px) }
+@media (max-width: 760px) {
+    main { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-top: 20px; max-width: 570px }
+    h1 { font-size: 30px; margin-bottom: 15px }
+    .mondayFightCaption { gap: 10px; padding-block: 14px }
+    .brand { font-size: 12px; letter-spacing: 1px }
+    .bracket-link { font-size: 13px; text-align: right }
+    select, input { margin-bottom: 12px; padding: 0 5px }
+    .fields { gap: 8px }
+}
