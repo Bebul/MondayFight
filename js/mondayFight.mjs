@@ -2293,15 +2293,14 @@ function spiderConfigByCurrentMonth() {
   }
 }
 
-let withdrawals = ['mrazek', 'lastscout'] // ['bebul','mozkomor']
+const withdrawals = ['daniel_cervenka', 'mrazek']
 async function drawSpider(dataOfPlayers, spiderId, year, config = sketchyOutline()) {
   // filter withdrawals
   let playerList = dataOfPlayers.map(p => p.name).filter(p =>
     ! withdrawals.includes(p.toLowerCase())
   )
-  let withdrawingPlayers = withdrawals.filter(p => dataOfPlayers.reduce(function(a,c,ix) {
-      return a || (ix < 12 && c.name.toLowerCase()===p)
-    } , false)
+  const withdrawingPlayers = withdrawals.filter(name =>
+    dataOfPlayers.some(player => player.name.toLowerCase() === name)
   )
 
   let GLOB = {

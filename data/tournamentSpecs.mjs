@@ -1729,6 +1729,16 @@ export var tournamentSpec = [
       <h3>A co na to rating?</h3>
       <p>U některých z nás si Lichess za bulletový rating ještě psal otazník. A elo lítalo jak splašené! Pajk013 za jedinou partii <b>+101</b>. Mozkomor za obě výhry nad Bukim <b>+92 a +83</b>. A za <a href="https://lichess.org/0RnrJYJ4">prohru s Tekelem</a> zase <b>−80</b>.</p>
       <p>Za půl hodiny si mozkomor polepšil o <b>170</b> bodů, Tekele o <b>127</b>. A pořadatel Jouzoleán? Ten nám jich pod stromeček nadělil <b>272</b>. 🎄</p>`
+  }, {
+    id: "dKJvMLHN",
+    achievements: [{achievement: "black", player: "Daniel_Cervenka"}],
+    html: `<p><img src="img/players/jouzolean.png" class="img100 right" alt="Jouzolean"><b>Jouzolean:</b> Gratulujeme Bukowskicovi alias Daniel_Cervenka již k <em>třetímu vítězství v Monday fights.</em> 🥳</p>
+      <p>Mrzí nás, že letošní pavouk bude bez něj. První náhradník Mrázek účast odmítl a tak ji nakonec musel potvrdit až ten druhý – <em>PeinSamaCZe</em>. Bude tedy nasazen do turnaje až na samý chvost, na 12. pozici.</p>
+      <p>Grafiku pavouka připravujeme, brzy přidáme do skupiny a od té doby se můžete domlouvat na soubojích.</p>
+      <p><img src="img/players/bukowskic.png" class="img100 right" alt="Bukowskic"><b>Bukowskic:</b> Děkuji manželce a dětem za trpělivost a rezistenci vůči vulgarismům. Obhajovat je čím dál náročnější, všichni se natolik zlepšili, že již není outsiderů ani favoritů. Děkuji všem za krásné partie!</p>
+      <p><b>Bebul:</b> Vulgarismy? To jako, že seš sprosťák? No tohle? To vypadá na černý puntík! 🤣😅</p>
+      <p><b>Bebul:</b> černý puntík udělen. Za to skipnutí play off den před posledním letošním turnajem je zasloužený.</p>
+      <p><b>Bebul:</b> Předběžný pavouk v <a href="tables.html#spider">leaderboardu</a> byl aktualizován.</p>`
   }
 
 ];

@@ -976,7 +976,10 @@ function renderAchievements(achievements, maxCount = 25, specClass="") {
     } else {
       html += `<img src="img/achievements/zlata.png" class="achievementH110 ${specClass}">`
     }
-    html += `<div class="achievementDesc"><a class="user-link" href="https://lichess.org/${achievement.game}" target="_blank">${achievement.desc}</a></div>`
+    const description = achievement.game
+      ? `<a class="user-link" href="https://lichess.org/${achievement.game}" target="_blank">${achievement.desc}</a>`
+      : achievement.desc
+    html += `<div class="achievementDesc">${description}</div>`
     html += "</div></div>"
     divs.push(html)
   }
